@@ -23,12 +23,47 @@ header{flex:none;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .ttl small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
 h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 #st{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
-#rf{flex:none;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
+#rf,#sb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
 #rf.spin span{display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #warn{margin:6px 0 0;padding:3px 10px;border-radius:8px;font-size:12px;background:#fff3d6;color:#8a5300}
+.search{display:flex;gap:6px;margin:8px 0 2px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}
+.search button{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;cursor:pointer}
+.nn{flex:none;display:flex;gap:1px;background:#3a3a40}
+.nni{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:8px 12px;border:none;background:var(--ruler);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nni i{flex:none;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.1em;padding:2px 6px;border-radius:4px;background:#55555c}
+.nni i.on{background:#ef4444}
+.nni .nt{flex:none;font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
+.nni .nm{flex:1;min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nnend{padding:8px 14px;color:#fff;font-size:13px;background:var(--ruler);flex:1}
+.dinfo{flex:none;display:flex;flex-wrap:wrap;gap:3px 16px;padding:7px 14px;font-size:13px;border-bottom:1px solid var(--line)}
+.dinfo b{margin-right:6px;font-size:11px;font-weight:800;color:var(--muted)}
+.dinfo a{color:inherit;text-underline-offset:2px}
 .note{margin:4px 0 0;font-size:13px;color:var(--muted);white-space:pre-wrap}
 .hint{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.pager{flex:none;position:relative;display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.pager button{flex:1 1 0;min-width:92px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px 10px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--panel);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+.pager button[aria-pressed="true"]{background:var(--text);color:var(--panel);border-color:var(--text)}
+.pager button.day{flex-direction:column;flex-wrap:nowrap;gap:0;min-width:64px;padding:5px 6px 4px;line-height:1.15;border-bottom:4px solid var(--dc)}
+.pager button.day small{font-size:11px;font-weight:700;opacity:.75}
+.pager button.day[aria-pressed="true"]{background:var(--dc);color:var(--dt);border-color:var(--dc)}
+.pager button.favtab{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:52px;padding:5px 8px 4px;line-height:1.15;color:#c88a00;border-bottom:4px solid #e0b000}
+.pager button.favtab b{font-size:11px;min-height:1.15em}
+.pager button.favtab[aria-pressed="true"]{background:#e0b000;color:#111;border-color:#e0b000}
+.list{max-width:640px;margin:0 auto;padding:6px 12px 28px}
+.lh{margin:6px 2px 4px;font-size:13px;color:var(--muted)}
+.lday{display:inline-block;margin:14px 0 6px;padding:3px 10px;border-radius:6px;background:var(--dc);color:var(--dt);font-size:13px;font-weight:900}
+.li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;width:100%;margin:0 0 6px;padding:10px 12px;border:1px solid var(--line);border-left:6px solid var(--dc);
+  border-radius:8px;background:var(--panel);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.li .lt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.li .ln{font-size:15px;font-weight:800}
+.li .lw{grid-column:2;margin-top:2px;font-size:12px;color:var(--muted)}
+.li.fav .ln::after{content:" ★";color:#e0b000}
+.pd{display:inline-flex;align-items:center;gap:5px}
+.pd i{width:9px;height:9px;border-radius:50%;background:var(--dc)}
 .scroller{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .grid{display:grid;grid-template-columns:var(--rw) repeat(var(--n),var(--colw));grid-template-rows:auto var(--h);column-gap:var(--gap);width:max-content;margin:0 auto;padding-right:var(--gap)}
 .corner{position:sticky;top:0;left:0;z-index:4;background:var(--ruler)}
@@ -48,6 +83,10 @@ h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 .block .n{font-size:15px;font-weight:900;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .block.short{flex-direction:row;align-items:center;gap:6px;padding-top:1px;padding-bottom:1px}
 .block.short .n{-webkit-line-clamp:1;font-size:14px}
+.block.fs1 .n{font-size:13px}
+.block.fs2 .n{font-size:12px;line-height:1.15}
+.block.fav{padding-right:22px}
+.block.fav::before{content:"★";position:absolute;top:5px;right:6px;font-size:13px;line-height:1}
 .block.now{box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
 .block.now::after{content:"NOW";position:absolute;right:6px;bottom:4px;font-size:10px;font-weight:900;letter-spacing:.1em}
 .brk{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);overflow:hidden;
@@ -66,9 +105,11 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
   .sheet .card{left:50%;right:auto;bottom:auto;top:50%;width:480px;max-height:84dvh;border-radius:14px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s}
   .sheet.show .card{transform:translate(-50%,-50%);opacity:1}
 }
-.card .hd{flex:none;position:relative;padding:16px 52px 14px 20px;background:var(--dc);color:var(--dt)}
+.card .hd{flex:none;position:relative;padding:16px 96px 14px 20px;background:var(--dc);color:var(--dt)}
 .card .when{font-size:13px;font-weight:700;opacity:.9;font-variant-numeric:tabular-nums}
 .card h2{margin:2px 0 0;font-size:23px;font-weight:900;line-height:1.25}
+.card .fv{position:absolute;top:12px;right:54px;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.25);color:inherit;font-size:19px;line-height:1;cursor:pointer}
+.card .fv[aria-pressed="true"]{background:#fff;color:#e0a800}
 .card .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.25);font-size:20px;line-height:1;cursor:pointer}
 .card .bdy{flex:1;overflow:auto;padding:2px 20px 16px;-webkit-overflow-scrolling:touch}
 .card h3{margin:18px 0 6px;font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--muted)}
@@ -91,18 +132,24 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
   <div class="top">
     <div class="ttl"><small>TIME TABLE</small><h1 id="title">タイムテーブル</h1></div>
     <span id="st"></span>
+    <button id="sb" type="button" aria-label="名前で探す" title="名前で探す" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button id="rf" type="button" aria-label="最新の情報に更新" title="更新"><span>↻</span></button>
   </div>
+  <div class="search" id="search" hidden><input id="q" type="search" placeholder="バンド名・メンバー名・曲名で探す" autocomplete="off" enterkeyhint="search" aria-label="名前で探す"><button id="qx" type="button">閉じる</button></div>
   <p id="warn" hidden></p>
   <p class="note" id="note" hidden></p>
-  <p class="hint" id="hint" hidden>バンドをタップすると、メンバーとセットリストが見られます</p>
+  <p class="hint" id="hint" hidden></p>
 </header>
-<div class="scroller" id="scroller"><p class="msg" id="msg">読み込み中…</p><div class="grid" id="grid" hidden></div></div>
+<div class="nn" id="nn" hidden></div>
+<nav class="pager" id="pager" aria-label="日付" hidden></nav>
+<div class="dinfo" id="dinfo" hidden></div>
+<div class="scroller" id="scroller"><p class="msg" id="msg">読み込み中…</p><div class="grid" id="grid" hidden></div><div class="list" id="list" hidden></div></div>
 <footer><span>※出演バンド・タイムテーブルは変更になる場合があります</span><span id="updated"></span></footer>
 <div class="sheet" id="sheet" hidden>
   <div class="bd" data-close></div>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="sh-name">
     <div class="hd"><div class="when" id="sh-when"></div><h2 id="sh-name"></h2>
+      <button class="fv" type="button" id="sh-fav" aria-pressed="false">☆</button>
       <button class="x" type="button" data-close aria-label="閉じる">×</button></div>
     <div class="bdy">
       <h3>MEMBER</h3><dl class="mem" id="sh-mem"></dl>
@@ -138,16 +185,144 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       node.style.setProperty('--dt', textOn(c));
     };
 
-    const scroller = $('scroller'), grid = $('grid'), sheet = $('sheet');
+    const scroller = $('scroller'), grid = $('grid'), list = $('list'), sheet = $('sheet'), pager = $('pager'), nn = $('nn'), dinfo = $('dinfo');
     let D = null, days = [], seq = [], cols = [], heads = [], geo = null, shown = false;
+    // 1ページに1日。page が 'fav' のときはお気に入りの一覧。query があるときは検索結果
+    let page = 0, vis = [], query = '';
+    let cur = -1, openKey = null, pushed = false, lastFocus = null;
+    const isList = () => page === 'fav' || !!query;
+    const isDay = () => typeof page === 'number';
+    const todayIso = () => { const n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()); };
+    const dayName = d => d.label + (d.wd ? '(' + d.wd + ')' : '');
+
+    // ---------- お気に入り（この端末に保存する。ログインは要らない） ----------
+    const FAV = 'tt-fav';
+    let favs;
+    try { favs = new Set(JSON.parse(localStorage.getItem(FAV)) || []); } catch (e) { favs = new Set(); }
+    const isFav = b => favs.has(b.name);
+    function toggleFav(b) {
+      if (isFav(b)) favs.delete(b.name); else favs.add(b.name);
+      try { localStorage.setItem(FAV, JSON.stringify([...favs])); } catch (e) { /* 保存できなくても動かす */ }
+      markFavs();
+    }
+    function markFavs() {
+      seq.forEach(x => { if (x.btn) x.btn.classList.toggle('fav', isFav(x.band)); });
+      const n = seq.filter(x => isFav(x.band)).length;
+      const fb = pager.querySelector('[data-p="fav"] b');
+      if (fb) fb.textContent = n ? String(n) : '';
+      if (!sheet.hidden && seq[cur]) markSheetFav();
+      if (page === 'fav' && !query) renderList();
+      fitNames();
+    }
+    function markSheetFav() {
+      const on = isFav(seq[cur].band);
+      $('sh-fav').textContent = on ? '★' : '☆';
+      $('sh-fav').setAttribute('aria-pressed', String(on));
+      $('sh-fav').setAttribute('aria-label', on ? 'お気に入りから外す' : 'お気に入りに入れる');
+    }
+
+    // ---------- 名前で探す（バンド名・メンバー名・曲名） ----------
+    // 全角半角・大文字小文字・カタカナひらがな・記号の違いを無視して比べる
+    const norm = s => String(s == null ? '' : s).normalize('NFKC').toLowerCase()
+      .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+      .replace(/[\s・･ー\-‐_.,、。'’"“”!！?？()（）]/g, '');
+    function searchHits(q) {
+      const out = [];
+      seq.forEach((x, i) => {
+        let why = '';
+        if (!norm(x.band.name).includes(q)) {
+          const m = x.band.members.find(m => norm(m.name).includes(q));
+          const s = !m && x.band.setlist.find(s => norm(s).includes(q));
+          if (m) why = 'メンバー: ' + m.name + (m.parts.length ? '（' + m.parts.join('・') + '）' : '');
+          else if (s) why = '曲: ' + s;
+          else return;
+        }
+        out.push({ i, why });
+      });
+      return out;
+    }
+
+    // 検索結果・お気に入りの一覧
+    function renderList() {
+      list.replaceChildren();
+      const q = norm(query);
+      const hits = q ? searchHits(q) : seq.map((x, i) => ({ i, why: '' })).filter(h => isFav(seq[h.i].band));
+      const word = '「' + query + '」';
+      list.append(el('p', 'lh', q
+        ? (hits.length ? word + ' ' + hits.length + '件' : word + 'に当てはまるバンドはありません')
+        : (hits.length ? '★ お気に入り ' + hits.length + '組' : '★ お気に入りはまだありません。バンドをタップして ☆ を押すと、ここに集まります')));
+      let lastDi = -1;
+      hits.forEach(h => {
+        const x = seq[h.i];
+        if (x.di !== lastDi) {
+          lastDi = x.di;
+          const dh = el('div', 'lday', dayName(days[x.di]));
+          paint(dh, x.di);
+          list.append(dh);
+        }
+        const r = el('button', 'li' + (isFav(x.band) ? ' fav' : ''));
+        r.type = 'button'; r.dataset.i = h.i;
+        paint(r, x.di);
+        r.append(el('span', 'lt', fmt(x.it.s) + '〜' + fmt(x.it.e)), el('span', 'ln', x.band.name));
+        if (h.why) r.append(el('span', 'lw', h.why));
+        list.append(r);
+      });
+    }
+
+    // 今の表示（日のタイムテーブル / 一覧）に合わせて、出すものを切り替える
+    function showView() {
+      const L = isList();
+      grid.hidden = L; list.hidden = !L;
+      pager.hidden = !!query;
+      markPager();
+      fillDayInfo();
+      if (L) { renderList(); scroller.scrollTop = 0; scroller.scrollLeft = 0; }
+    }
+
+    // その日の会場・開場・料金
+    function fillDayInfo() {
+      const d = isDay() && !query ? days[page] : null;
+      const items = d ? [['会場', d.venue], ['開場', d.open], ['料金', d.fee]].filter(x => x[1]) : [];
+      dinfo.replaceChildren();
+      dinfo.hidden = !items.length;
+      items.forEach(([k, v]) => {
+        const s = el('span', 'dii');
+        s.append(el('b', '', k));
+        if (k === '会場') {
+          const a = el('a', '', v);
+          a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v);
+          a.target = '_blank'; a.rel = 'noopener';
+          s.append(a);
+        } else s.append(document.createTextNode(v));
+        dinfo.append(s);
+      });
+    }
 
     // ---------- タイムテーブル ----------
     const fitCols = () => {
-      if (!days.length) return;
-      const w = (scroller.clientWidth - 46 - 5 * (days.length + 1)) / days.length;
-      grid.style.setProperty('--colw', Math.round(Math.max(118, Math.min(280, w))) + 'px');
+      if (!vis.length) return;
+      const w = (scroller.clientWidth - 46 - 5 * (vis.length + 1)) / vis.length;
+      grid.style.setProperty('--colw', Math.floor(Math.max(118, Math.min(520, w))) + 'px');
     };
-    addEventListener('resize', fitCols);
+    // バンド名がブロックに入りきらないときは、文字を小さくする。それでも無理なら入る行数で「…」にする
+    function fitNames() {
+      seq.forEach(x => {
+        const b = x.btn;
+        if (!b || !b.clientHeight) return;
+        const n = b.querySelector('.n');
+        b.classList.remove('fs1', 'fs2');
+        n.style.webkitLineClamp = '';
+        if (b.scrollHeight <= b.clientHeight + 1) return;
+        b.classList.add('fs1');
+        if (b.scrollHeight <= b.clientHeight + 1) return;
+        b.classList.replace('fs1', 'fs2');
+        if (b.scrollHeight <= b.clientHeight + 1) return;
+        const lh = parseFloat(getComputedStyle(n).lineHeight) || 14;
+        n.style.webkitLineClamp = String(Math.max(1, Math.floor((b.clientHeight - n.offsetTop - 3) / lh)));
+      });
+    }
+    let rz = 0;
+    addEventListener('resize', () => { fitCols(); clearTimeout(rz); rz = setTimeout(fitNames, 100); });
 
     function render(data) {
       D = data;
@@ -159,40 +334,108 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       $('note').hidden = !(D && D.note);
       $('updated').textContent = D && D.updated ? '更新 ' + stamp(D.updated) : '';
 
-      let minT = Infinity, maxT = -Infinity, minDur = Infinity;
-      days.forEach(d => d.items.forEach(it => {
-        minT = Math.min(minT, it.s); maxT = Math.max(maxT, it.e);
-        if (it.t === 'band') minDur = Math.min(minDur, it.e - it.s);
-      }));
-      const keepTop = scroller.scrollTop, keepLeft = scroller.scrollLeft;
-      grid.replaceChildren();
-      seq = []; cols = []; heads = [];
-      if (!isFinite(minT)) {
-        grid.hidden = true; $('hint').hidden = true;
+      // 前後のバンドへの移動・検索・お気に入りは、全日程の順で並べる
+      seq = [];
+      days.forEach((d, di) => d.items.forEach(it => { if (it.t === 'band') seq.push({ di, it, band: D.bands[it.b], btn: null }); }));
+      if (!days.some(d => d.items.length)) {
+        grid.replaceChildren(); list.replaceChildren(); heads = []; cols = []; vis = []; geo = null;
+        grid.hidden = list.hidden = pager.hidden = dinfo.hidden = nn.hidden = true;
+        $('hint').hidden = $('sb').hidden = $('search').hidden = true;
+        query = ''; $('q').value = ''; nnKey = '';
         $('msg').hidden = false;
         $('msg').textContent = 'タイムテーブルはまだ発表されていません';
         closeSheet(false);
         return;
       }
-      grid.hidden = false; $('msg').hidden = true; $('hint').hidden = false;
+      $('msg').hidden = true; $('hint').hidden = false; $('sb').hidden = false;
+      // 最初に開いたときは、開催日（なければ最初の日）を出す
+      if (!shown) { const td = days.findIndex(d => d.date === todayIso()); page = td >= 0 ? td : 0; }
+      if (isDay()) page = Math.min(page, days.length - 1);
+      $('hint').textContent = 'タップでメンバー・セットリスト／☆でお気に入り' + (days.length > 1 ? '／左右にスワイプで日付を切り替え' : '');
+      renderPager();
+      showView();
+      if (isDay()) draw(shown);
+      shown = true;
+      tick();
+      // 開いている詳細は、更新後のデータで出し直す
+      if (!sheet.hidden && openKey) {
+        const i = seq.findIndex(x => days[x.di].label + '|' + x.band.name === openKey);
+        if (i >= 0) fill(i); else closeSheet(false);
+      }
+    }
+
+    // 日付のボタン（＋お気に入り）
+    function renderPager() {
+      pager.replaceChildren();
+      days.forEach((d, p) => {
+        const b = el('button', 'day');
+        b.type = 'button'; b.dataset.p = p;
+        paint(b, p);
+        b.append(el('span', 'pl', d.label));
+        if (d.wd) b.append(el('small', '', d.wd));
+        pager.append(b);
+      });
+      const f = el('button', 'favtab');
+      f.type = 'button'; f.dataset.p = 'fav'; f.setAttribute('aria-label', 'お気に入り');
+      f.append(el('span', 'pl', '★'), el('b'));
+      pager.append(f);
+      markFavs();
+    }
+    function markPager() {
+      pager.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === String(page))));
+      const on = pager.querySelector('[aria-pressed="true"]');
+      if (!on || pager.hidden) return;
+      // scrollIntoView は外側のページまで動かすので、ボタンの列だけを動かす
+      const l = on.offsetLeft, r = l + on.offsetWidth;
+      if (l < pager.scrollLeft) pager.scrollLeft = l - 10;
+      else if (r > pager.scrollLeft + pager.clientWidth) pager.scrollLeft = r - pager.clientWidth + 10;
+    }
+    function setPage(p) {
+      if (query || p === page) return false;
+      if (p !== 'fav' && !(p >= 0 && p < days.length)) return false;
+      page = p;
+      showView();
+      if (isDay()) draw(false);
+      return true;
+    }
+    // 左右（スワイプ・矢印キー）で、日付 → … → お気に入り の順に動く
+    const step = dir => {
+      const n = days.length, idx = isDay() ? page : n, to = idx + dir;
+      if (to >= 0 && to <= n) setPage(to === n ? 'fav' : to);
+    };
+
+    // 今の日だけを描く。keep: 縦のスクロール位置を保つ（データの更新のとき）
+    function draw(keep) {
+      vis = [page];
+      let minT = Infinity, maxT = -Infinity, minDur = Infinity;
+      vis.forEach(di => days[di].items.forEach(it => {
+        minT = Math.min(minT, it.s); maxT = Math.max(maxT, it.e);
+        if (it.t === 'band') minDur = Math.min(minDur, it.e - it.s);
+      }));
+      if (!isFinite(minT)) { minT = 0; maxT = 60; }
+      const keepTop = scroller.scrollTop;
+      grid.replaceChildren();
+      heads = []; cols = [];
+      seq.forEach(x => { x.btn = null; });
       minT = Math.floor(minT / 60) * 60;
       maxT = Math.ceil(maxT / 60) * 60;
-      // 1分あたりの高さ。いちばん短い出番でも名前が読める高さにする
-      const S = Math.min(4, Math.max(1.6, 50 / (isFinite(minDur) ? minDur : 30)));
+      // 1分あたりの高さ。いちばん短い出番でも、時刻＋名前2行が入るように
+      const S = Math.min(4, Math.max(1.6, 64 / (isFinite(minDur) ? minDur : 30)));
       const y = t => (t - minT) * S;
       geo = { minT, maxT, y };
-      grid.style.setProperty('--n', days.length);
+      grid.style.setProperty('--n', vis.length);
       grid.style.setProperty('--h', ((maxT - minT) * S) + 'px');
       grid.style.setProperty('--hour', (60 * S) + 'px');
       fitCols();
 
       grid.append(el('div', 'corner'));
-      heads = days.map((d, di) => {
+      vis.forEach(di => {
+        const d = days[di];
         const h = el('div', 'dh', d.label);
         if (d.wd) h.append(el('small', '', '(' + d.wd + ')'));
         paint(h, di);
         grid.append(h);
-        return h;
+        heads[di] = h;
       });
       const ruler = el('div', 'ruler');
       for (let t = minT; t < maxT; t += 60) {
@@ -202,7 +445,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       }
       grid.append(ruler);
 
-      cols = days.map((d, di) => {
+      vis.forEach(di => {
+        const d = days[di];
         const col = el('div', 'col');
         paint(col, di);
         d.items.forEach(it => {
@@ -213,59 +457,106 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
             col.append(b);
             return;
           }
-          const band = D.bands[it.b];
-          const btn = el('button', 'block' + (h < 40 ? ' short' : ''));
+          const i = seq.findIndex(x => x.it === it);
+          const band = seq[i].band;
+          const btn = el('button', 'block' + (h < 40 ? ' short' : '') + (isFav(band) ? ' fav' : ''));
           btn.type = 'button';
           btn.style.top = top + 'px'; btn.style.height = h + 'px';
-          btn.dataset.i = seq.length;
-          btn.setAttribute('aria-label', d.label + ' ' + fmt(it.s) + '〜' + fmt(it.e) + ' ' + band.name);
-          btn.append(el('span', 't', fmt(it.s) + '〜'), el('span', 'n', band.name));
+          btn.dataset.i = i;
+          btn.setAttribute('aria-label', d.label + ' ' + fmt(it.s) + '〜' + fmt(it.e) + ' ' + band.name + (isFav(band) ? '（お気に入り）' : ''));
+          btn.append(el('span', 't', fmt(it.s) + '〜' + fmt(it.e)), el('span', 'n', band.name));
           col.append(btn);
-          seq.push({ di, it, band, btn });
+          seq[i].btn = btn;
         });
         grid.append(col);
-        return col;
+        cols[di] = col;
       });
 
+      fitNames();
       const now = tick();
-      if (!shown) {
-        shown = true;
-        // 開催日なら今の時刻のあたりまでスクロール
-        if (now.di >= 0) {
-          scroller.scrollTop = Math.max(0, y(Math.min(Math.max(now.t, minT), maxT)) - 120);
-          scroller.scrollLeft = Math.max(0, cols[now.di].offsetLeft - 46);
-        }
-      } else {
-        scroller.scrollTop = keepTop; scroller.scrollLeft = keepLeft;
-      }
-      // 開いている詳細は、更新後のデータで出し直す
-      if (!sheet.hidden && openKey) {
-        const i = seq.findIndex(x => days[x.di].label + '|' + x.band.name === openKey);
-        if (i >= 0) fill(i); else closeSheet(false);
-      }
+      scroller.scrollLeft = 0;
+      if (keep) scroller.scrollTop = keepTop;
+      // 開催日なら今の時刻のあたりまでスクロール
+      else if (cols[now.di]) scroller.scrollTop = Math.max(0, y(Math.min(Math.max(now.t, minT), maxT)) - 120);
+      else scroller.scrollTop = 0;
     }
 
-    // 今の時刻の線と、演奏中のバンド
+    // 今の時刻の線・演奏中のバンド・開催日の「NOW／NEXT」
     const nowLine = el('div', 'nowline');
+    let nnKey = '';
     function tick() {
       const n = new Date(), t = n.getHours() * 60 + n.getMinutes();
-      const iso = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
-      const di = days.findIndex(d => d.date === iso);
-      heads.forEach((h, i) => h.classList.toggle('today', i === di));
-      if (geo && di >= 0 && t >= geo.minT && t <= geo.maxT) { nowLine.style.top = geo.y(t) + 'px'; cols[di].append(nowLine); } else nowLine.remove();
-      seq.forEach(x => x.btn.classList.toggle('now', x.di === di && x.it.s <= t && t < x.it.e));
+      const di = days.findIndex(d => d.date === todayIso());
+      heads.forEach((h, i) => { if (h) h.classList.toggle('today', i === di); });
+      if (geo && cols[di] && t >= geo.minT && t <= geo.maxT) { nowLine.style.top = geo.y(t) + 'px'; cols[di].append(nowLine); } else nowLine.remove();
+      seq.forEach(x => { if (x.btn) x.btn.classList.toggle('now', x.di === di && x.it.s <= t && t < x.it.e); });
+
+      const todays = di >= 0 ? seq.filter(x => x.di === di) : [];
+      const nowX = todays.find(x => x.it.s <= t && t < x.it.e) || null;
+      const nextX = todays.find(x => x.it.s > t) || null;
+      const key = !todays.length ? '' : !nowX && !nextX ? 'end'
+        : [nowX && seq.indexOf(nowX), nowX && nowX.band.name, nextX && seq.indexOf(nextX), nextX && nextX.band.name].join('|');
+      if (key !== nnKey) {
+        nnKey = key;
+        nn.replaceChildren();
+        nn.hidden = !key;
+        if (key === 'end') nn.append(el('span', 'nnend', '本日の演奏はすべて終わりました。ありがとうございました！'));
+        else if (key) [['NOW', nowX], ['NEXT', nextX]].forEach(([lab, x]) => {
+          if (!x) return;
+          const b = el('button', 'nni');
+          b.type = 'button'; b.dataset.i = seq.indexOf(x);
+          b.append(el('i', lab === 'NOW' ? 'on' : '', lab), el('span', 'nt', lab === 'NOW' ? '〜' + fmt(x.it.e) : fmt(x.it.s) + '〜'), el('span', 'nm', x.band.name));
+          nn.append(b);
+        });
+      }
       return { di, t };
     }
     setInterval(tick, 30000);
 
+    // 左右のスワイプで日付を切り替える
+    let sx = null, sy = 0;
+    scroller.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+    scroller.addEventListener('touchend', e => {
+      if (sx == null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (query || scroller.scrollWidth - scroller.clientWidth > 4) return; // 横にスクロールできるときは、スクロールを優先
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    pager.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPage(b.dataset.p === 'fav' ? 'fav' : +b.dataset.p); });
+
+    // 検索
+    function openSearch() { $('search').hidden = false; $('q').focus(); }
+    function closeSearch() {
+      $('search').hidden = true; $('q').value = '';
+      if (!query) return;
+      query = '';
+      showView();
+      if (isDay()) draw(true);
+    }
+    $('sb').addEventListener('click', () => { if ($('search').hidden) openSearch(); else closeSearch(); });
+    $('qx').addEventListener('click', closeSearch);
+    $('q').addEventListener('input', e => {
+      const was = !!query;
+      query = norm(e.target.value) ? e.target.value.trim() : '';
+      showView();
+      if (was && !query && isDay()) draw(true);
+    });
+    $('q').addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSearch();
+      if (e.key === 'Enter') e.target.blur();
+    });
+
     // ---------- バンドの詳細 ----------
-    let cur = -1, openKey = null, pushed = false, lastFocus = null;
     function fill(i) {
       const x = seq[i], d = days[x.di], b = x.band;
+      // 日のタイムテーブルを見ているときは、詳細の日に合わせて後ろのページも切り替える
+      if (!isList() && x.di !== page) setPage(x.di);
       cur = i; openKey = d.label + '|' + b.name;
       paint(sheet.querySelector('.card'), x.di);
-      $('sh-when').textContent = d.label + (d.wd ? '(' + d.wd + ')' : '') + '  ' + fmt(x.it.s) + ' - ' + fmt(x.it.e);
+      $('sh-when').textContent = dayName(d) + '  ' + fmt(x.it.s) + ' - ' + fmt(x.it.e);
       $('sh-name').textContent = b.name;
+      markSheetFav();
       const dl = $('sh-mem');
       dl.replaceChildren();
       b.members.forEach(m => {
@@ -303,17 +594,26 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       if (sheet.hidden) return;
       sheet.classList.remove('show');
       setTimeout(() => { if (!sheet.classList.contains('show')) sheet.hidden = true; }, 230);
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      if (lastFocus && lastFocus.focus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
       if (pushed && !fromHistory) history.back();
       pushed = false;
     }
-    grid.addEventListener('click', e => { const b = e.target.closest('.block'); if (b) openSheet(+b.dataset.i); });
+    const openFrom = sel => e => { const b = e.target.closest(sel); if (b) openSheet(+b.dataset.i); };
+    grid.addEventListener('click', openFrom('.block'));
+    list.addEventListener('click', openFrom('.li'));
+    nn.addEventListener('click', openFrom('.nni'));
     sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(false); });
+    $('sh-fav').addEventListener('click', () => { if (seq[cur]) toggleFav(seq[cur].band); });
     $('sh-prev').addEventListener('click', () => { if (seq[cur - 1]) fill(cur - 1); });
     $('sh-next').addEventListener('click', () => { if (seq[cur + 1]) fill(cur + 1); });
     addEventListener('popstate', () => closeSheet(true));
     document.addEventListener('keydown', e => {
-      if (sheet.hidden) return;
+      if (sheet.hidden) {
+        if (e.target.closest && e.target.closest('input,textarea')) return;
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+        return;
+      }
       if (e.key === 'Escape') closeSheet(false);
       if (e.key === 'ArrowLeft' && seq[cur - 1]) fill(cur - 1);
       if (e.key === 'ArrowRight' && seq[cur + 1]) fill(cur + 1);
