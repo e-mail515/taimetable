@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1d20" media="(prefers-color-scheme: dark)">
+<title>タイムテーブル</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f4f6;--panel:#fff;--text:#16161a;--muted:#6b6b73;--line:#dedee3;--grid:#e9e9ec;--gl:#fff;--ruler:#17171a;--rw:46px;--gap:5px}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--panel:#1d1d20;--text:#ececf0;--muted:#9d9da6;--line:#323238;--grid:#26262b;--gl:#1d1d20;--ruler:#000}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--panel);color:var(--text);-webkit-text-size-adjust:100%;
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+header{flex:none;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px}
+.ttl{flex:1;min-width:0}
+.ttl small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
+#st{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+#rf{flex:none;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
+#rf.spin span{display:inline-block;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#warn{margin:6px 0 0;padding:3px 10px;border-radius:8px;font-size:12px;background:#fff3d6;color:#8a5300}
+.note{margin:4px 0 0;font-size:13px;color:var(--muted);white-space:pre-wrap}
+.hint{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.scroller{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.grid{display:grid;grid-template-columns:var(--rw) repeat(var(--n),var(--colw));grid-template-rows:auto var(--h);column-gap:var(--gap);width:max-content;margin:0 auto;padding-right:var(--gap)}
+.corner{position:sticky;top:0;left:0;z-index:4;background:var(--ruler)}
+.dh{position:sticky;top:0;z-index:3;padding:9px 4px 7px;background:var(--dc);color:var(--dt);text-align:center;
+  font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;border-bottom:4px solid rgba(0,0,0,.2)}
+.dh small{font-size:12px;font-weight:700;margin-left:3px;opacity:.85}
+.dh.today::after{content:"TODAY";display:block;font-size:10px;letter-spacing:.15em;margin-top:2px}
+.ruler{position:sticky;left:0;z-index:2;background:var(--ruler)}
+.ruler span{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#fff;
+  font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;border-top:2px solid #3a3a40}
+.col{position:relative;background-color:var(--grid);background-image:linear-gradient(var(--gl) 1px,transparent 1px);background-size:100% calc(var(--hour) / 4)}
+.block{position:absolute;left:0;right:0;display:flex;flex-direction:column;gap:2px;padding:5px 8px;border:none;border-radius:2px;
+  background:var(--dc);color:var(--dt);text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.block:active{transform:scale(.97)}
+.block:focus-visible{outline:3px solid var(--text);outline-offset:1px}
+.block .t{font-size:12px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;opacity:.9}
+.block .n{font-size:15px;font-weight:900;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.block.short{flex-direction:row;align-items:center;gap:6px;padding-top:1px;padding-bottom:1px}
+.block.short .n{-webkit-line-clamp:1;font-size:14px}
+.block.now{box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
+.block.now::after{content:"NOW";position:absolute;right:6px;bottom:4px;font-size:10px;font-weight:900;letter-spacing:.1em}
+.brk{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);overflow:hidden;
+  background:repeating-linear-gradient(135deg,rgba(128,128,140,.18) 0 6px,transparent 6px 12px)}
+.nowline{position:absolute;left:0;right:0;height:2px;background:#ef4444;z-index:1;pointer-events:none}
+.nowline::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ef4444}
+.msg{padding:48px 16px;color:var(--muted);text-align:center}
+footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px 14px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.sheet{position:fixed;inset:0;z-index:10}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .2s}
+.sheet .card{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--panel);border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .22s ease-out;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.show .bd{opacity:1}
+.sheet.show .card{transform:none}
+@media (min-width:640px){
+  .sheet .card{left:50%;right:auto;bottom:auto;top:50%;width:480px;max-height:84dvh;border-radius:14px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s}
+  .sheet.show .card{transform:translate(-50%,-50%);opacity:1}
+}
+.card .hd{flex:none;position:relative;padding:16px 52px 14px 20px;background:var(--dc);color:var(--dt)}
+.card .when{font-size:13px;font-weight:700;opacity:.9;font-variant-numeric:tabular-nums}
+.card h2{margin:2px 0 0;font-size:23px;font-weight:900;line-height:1.25}
+.card .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.25);font-size:20px;line-height:1;cursor:pointer}
+.card .bdy{flex:1;overflow:auto;padding:2px 20px 16px;-webkit-overflow-scrolling:touch}
+.card h3{margin:18px 0 6px;font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--muted)}
+.mem{margin:0;display:grid;grid-template-columns:auto 1fr}
+.mem dt,.mem dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.mem dt{padding-right:16px;color:var(--muted);font-size:13px;white-space:nowrap}
+.mem dd{font-weight:700}
+.mem i{font-style:normal;margin-left:6px;padding:0 6px;border-radius:9px;font-size:10px;vertical-align:2px;background:var(--grid);color:var(--muted)}
+.sl{margin:0;padding:0;list-style:none;counter-reset:m}
+.sl li{counter-increment:m;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sl li::before{content:"M" counter(m);min-width:2.2em;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;padding-top:1px}
+.tbd{margin:0;color:var(--muted);font-size:14px}
+.card .nav{flex:none;display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line)}
+.card .nav button{flex:1;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nav button:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="ttl"><small>TIME TABLE</small><h1 id="title">タイムテーブル</h1></div>
+    <span id="st"></span>
+    <button id="rf" type="button" aria-label="最新の情報に更新" title="更新"><span>↻</span></button>
+  </div>
+  <p id="warn" hidden></p>
+  <p class="note" id="note" hidden></p>
+  <p class="hint" id="hint" hidden>バンドをタップすると、メンバーとセットリストが見られます</p>
+</header>
+<div class="scroller" id="scroller"><p class="msg" id="msg">読み込み中…</p><div class="grid" id="grid" hidden></div></div>
+<footer><span>※出演バンド・タイムテーブルは変更になる場合があります</span><span id="updated"></span></footer>
+<div class="sheet" id="sheet" hidden>
+  <div class="bd" data-close></div>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sh-name">
+    <div class="hd"><div class="when" id="sh-when"></div><h2 id="sh-name"></h2>
+      <button class="x" type="button" data-close aria-label="閉じる">×</button></div>
+    <div class="bdy">
+      <h3>MEMBER</h3><dl class="mem" id="sh-mem"></dl>
+      <div id="sh-slw"><h3>SETLIST</h3><div id="sh-sl"></div></div>
+    </div>
+    <div class="nav"><button type="button" id="sh-prev"></button><button type="button" id="sh-next"></button></div>
+  </div>
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NGpyM86lxn1ygiKcSE7-MRQy3WMngbI72Rz-2pGWW2iQth/exec"; // GAS ウェブアプリのURL（…/exec）を貼る
+(function viewerMain(EMBED, API_URL) {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const fmt = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    const pad2 = n => String(n).padStart(2, '0');
+    const stamp = ms => { const d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmt(d.getHours() * 60 + d.getMinutes()); };
+    // 日ごとの色（ステージごとに色を分けるのと同じ考え方）
+    const PALETTE = ['#0e9f97', '#e8862a', '#7c5ce0', '#e0436a', '#2f8f4e', '#2f6fdb', '#b5532c'];
+    const textOn = hex => {
+      const n = parseInt(hex.slice(1), 16);
+      const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255) > 0.4 ? '#111' : '#fff';
+    };
+    const paint = (node, di) => {
+      const c = PALETTE[di % PALETTE.length];
+      node.style.setProperty('--dc', c);
+      node.style.setProperty('--dt', textOn(c));
+    };
+
+    const scroller = $('scroller'), grid = $('grid'), sheet = $('sheet');
+    let D = null, days = [], seq = [], cols = [], heads = [], geo = null, shown = false;
+
+    // ---------- タイムテーブル ----------
+    const fitCols = () => {
+      if (!days.length) return;
+      const w = (scroller.clientWidth - 46 - 5 * (days.length + 1)) / days.length;
+      grid.style.setProperty('--colw', Math.round(Math.max(118, Math.min(280, w))) + 'px');
+    };
+    addEventListener('resize', fitCols);
+
+    function render(data) {
+      D = data;
+      days = (D && D.days) || [];
+      const title = (D && D.title) || 'タイムテーブル';
+      $('title').textContent = title;
+      document.title = title + (D && D.title ? ' タイムテーブル' : '');
+      $('note').textContent = (D && D.note) || '';
+      $('note').hidden = !(D && D.note);
+      $('updated').textContent = D && D.updated ? '更新 ' + stamp(D.updated) : '';
+
+      let minT = Infinity, maxT = -Infinity, minDur = Infinity;
+      days.forEach(d => d.items.forEach(it => {
+        minT = Math.min(minT, it.s); maxT = Math.max(maxT, it.e);
+        if (it.t === 'band') minDur = Math.min(minDur, it.e - it.s);
+      }));
+      const keepTop = scroller.scrollTop, keepLeft = scroller.scrollLeft;
+      grid.replaceChildren();
+      seq = []; cols = []; heads = [];
+      if (!isFinite(minT)) {
+        grid.hidden = true; $('hint').hidden = true;
+        $('msg').hidden = false;
+        $('msg').textContent = 'タイムテーブルはまだ発表されていません';
+        closeSheet(false);
+        return;
+      }
+      grid.hidden = false; $('msg').hidden = true; $('hint').hidden = false;
+      minT = Math.floor(minT / 60) * 60;
+      maxT = Math.ceil(maxT / 60) * 60;
+      // 1分あたりの高さ。いちばん短い出番でも名前が読める高さにする
+      const S = Math.min(4, Math.max(1.6, 50 / (isFinite(minDur) ? minDur : 30)));
+      const y = t => (t - minT) * S;
+      geo = { minT, maxT, y };
+      grid.style.setProperty('--n', days.length);
+      grid.style.setProperty('--h', ((maxT - minT) * S) + 'px');
+      grid.style.setProperty('--hour', (60 * S) + 'px');
+      fitCols();
+
+      grid.append(el('div', 'corner'));
+      heads = days.map((d, di) => {
+        const h = el('div', 'dh', d.label);
+        if (d.wd) h.append(el('small', '', '(' + d.wd + ')'));
+        paint(h, di);
+        grid.append(h);
+        return h;
+      });
+      const ruler = el('div', 'ruler');
+      for (let t = minT; t < maxT; t += 60) {
+        const s = el('span', '', String(t / 60));
+        s.style.top = y(t) + 'px'; s.style.height = (60 * S) + 'px';
+        ruler.append(s);
+      }
+      grid.append(ruler);
+
+      cols = days.map((d, di) => {
+        const col = el('div', 'col');
+        paint(col, di);
+        d.items.forEach(it => {
+          const top = y(it.s), h = Math.max(14, (it.e - it.s) * S - 2);
+          if (it.t === 'break') {
+            const b = el('div', 'brk', h >= 16 ? '換気' : '');
+            b.style.top = top + 'px'; b.style.height = h + 'px';
+            col.append(b);
+            return;
+          }
+          const band = D.bands[it.b];
+          const btn = el('button', 'block' + (h < 40 ? ' short' : ''));
+          btn.type = 'button';
+          btn.style.top = top + 'px'; btn.style.height = h + 'px';
+          btn.dataset.i = seq.length;
+          btn.setAttribute('aria-label', d.label + ' ' + fmt(it.s) + '〜' + fmt(it.e) + ' ' + band.name);
+          btn.append(el('span', 't', fmt(it.s) + '〜'), el('span', 'n', band.name));
+          col.append(btn);
+          seq.push({ di, it, band, btn });
+        });
+        grid.append(col);
+        return col;
+      });
+
+      const now = tick();
+      if (!shown) {
+        shown = true;
+        // 開催日なら今の時刻のあたりまでスクロール
+        if (now.di >= 0) {
+          scroller.scrollTop = Math.max(0, y(Math.min(Math.max(now.t, minT), maxT)) - 120);
+          scroller.scrollLeft = Math.max(0, cols[now.di].offsetLeft - 46);
+        }
+      } else {
+        scroller.scrollTop = keepTop; scroller.scrollLeft = keepLeft;
+      }
+      // 開いている詳細は、更新後のデータで出し直す
+      if (!sheet.hidden && openKey) {
+        const i = seq.findIndex(x => days[x.di].label + '|' + x.band.name === openKey);
+        if (i >= 0) fill(i); else closeSheet(false);
+      }
+    }
+
+    // 今の時刻の線と、演奏中のバンド
+    const nowLine = el('div', 'nowline');
+    function tick() {
+      const n = new Date(), t = n.getHours() * 60 + n.getMinutes();
+      const iso = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+      const di = days.findIndex(d => d.date === iso);
+      heads.forEach((h, i) => h.classList.toggle('today', i === di));
+      if (geo && di >= 0 && t >= geo.minT && t <= geo.maxT) { nowLine.style.top = geo.y(t) + 'px'; cols[di].append(nowLine); } else nowLine.remove();
+      seq.forEach(x => x.btn.classList.toggle('now', x.di === di && x.it.s <= t && t < x.it.e));
+      return { di, t };
+    }
+    setInterval(tick, 30000);
+
+    // ---------- バンドの詳細 ----------
+    let cur = -1, openKey = null, pushed = false, lastFocus = null;
+    function fill(i) {
+      const x = seq[i], d = days[x.di], b = x.band;
+      cur = i; openKey = d.label + '|' + b.name;
+      paint(sheet.querySelector('.card'), x.di);
+      $('sh-when').textContent = d.label + (d.wd ? '(' + d.wd + ')' : '') + '  ' + fmt(x.it.s) + ' - ' + fmt(x.it.e);
+      $('sh-name').textContent = b.name;
+      const dl = $('sh-mem');
+      dl.replaceChildren();
+      b.members.forEach(m => {
+        const dd = el('dd', '', m.name);
+        if (m.leader) dd.append(el('i', '', 'リーダー'));
+        dl.append(el('dt', '', m.parts.join('・') || '—'), dd);
+      });
+      $('sh-slw').hidden = !D.hasSetlists;
+      const sl = $('sh-sl');
+      sl.replaceChildren();
+      if (b.setlist.length) {
+        const ol = el('ol', 'sl');
+        b.setlist.forEach(s => ol.append(el('li', '', s)));
+        sl.append(ol);
+      } else sl.append(el('p', 'tbd', '未発表'));
+      const prev = seq[i - 1], next = seq[i + 1];
+      $('sh-prev').disabled = !prev;
+      $('sh-prev').textContent = prev ? '‹ ' + prev.band.name : '‹ 前';
+      $('sh-next').disabled = !next;
+      $('sh-next').textContent = next ? next.band.name + ' ›' : '次 ›';
+      sheet.querySelector('.bdy').scrollTop = 0;
+    }
+    function openSheet(i) {
+      if (!seq[i]) return;
+      lastFocus = document.activeElement;
+      fill(i);
+      sheet.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('show')));
+      sheet.querySelector('.x').focus({ preventScroll: true });
+      // スマホの「戻る」で閉じられるように
+      if (!pushed) { try { history.pushState({ tt: 1 }, ''); pushed = true; } catch (e) { pushed = false; } }
+    }
+    function closeSheet(fromHistory) {
+      openKey = null;
+      if (sheet.hidden) return;
+      sheet.classList.remove('show');
+      setTimeout(() => { if (!sheet.classList.contains('show')) sheet.hidden = true; }, 230);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      if (pushed && !fromHistory) history.back();
+      pushed = false;
+    }
+    grid.addEventListener('click', e => { const b = e.target.closest('.block'); if (b) openSheet(+b.dataset.i); });
+    sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(false); });
+    $('sh-prev').addEventListener('click', () => { if (seq[cur - 1]) fill(cur - 1); });
+    $('sh-next').addEventListener('click', () => { if (seq[cur + 1]) fill(cur + 1); });
+    addEventListener('popstate', () => closeSheet(true));
+    document.addEventListener('keydown', e => {
+      if (sheet.hidden) return;
+      if (e.key === 'Escape') closeSheet(false);
+      if (e.key === 'ArrowLeft' && seq[cur - 1]) fill(cur - 1);
+      if (e.key === 'ArrowRight' && seq[cur + 1]) fill(cur + 1);
+    });
+
+    // ---------- データの取得（公開サイト） ----------
+    if (EMBED) {
+      $('st').hidden = $('rf').hidden = true;
+      render(EMBED);
+      return;
+    }
+    if (!API_URL) {
+      $('st').hidden = $('rf').hidden = true;
+      $('msg').textContent = 'API_URL が設定されていません（index.html の API_URL に GAS の URL を貼ってください）';
+      return;
+    }
+    const KEY = 'tt-data', POLL = [60, 120, 300];
+    let ver = '', synced = 0, fails = 0, busy = false, timer = 0;
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存できなくても動かす */ } };
+    function status() {
+      const today = synced && new Date(synced).toDateString() === new Date().toDateString();
+      $('st').textContent = synced ? (today ? stamp(synced).split(' ')[1] : stamp(synced)) + ' 取得' : '';
+      const t = synced ? '（最終取得 ' + stamp(synced) + '）' : '';
+      const w = !navigator.onLine ? 'オフライン表示中' + t : fails ? '更新に失敗しました' + t : '';
+      $('warn').textContent = w; $('warn').hidden = !w;
+      $('rf').classList.toggle('spin', busy);
+      if (!D) $('msg').textContent = busy || (navigator.onLine && !fails) ? '読み込み中…' : 'データを取得できませんでした。電波の良い場所で ↻ を押してください。';
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!document.hidden && navigator.onLine) timer = setTimeout(load, POLL[Math.min(fails, 2)] * 1000);
+    }
+    async function load() {
+      clearTimeout(timer);
+      if (busy || !navigator.onLine) return status();
+      busy = true; status();
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);
+      try {
+        const q = ver ? (API_URL.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(ver) : '';
+        const r = await fetch(API_URL + q, { signal: ac.signal, cache: 'no-store' });
+        if (!r.ok) throw r.status;
+        const j = await r.json();
+        if (!j.nm) {
+          ver = j.v || '';
+          render(j.days ? j : null);
+        }
+        synced = Date.now(); fails = 0;
+        put(KEY, { d: D, v: ver, s: synced });
+      } catch (e) {
+        fails++;
+      }
+      clearTimeout(to); busy = false;
+      status(); schedule();
+    }
+    $('rf').addEventListener('click', load);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearTimeout(timer);
+      else if (Date.now() - synced > 60000) load();
+      else schedule();
+    });
+    addEventListener('online', load);
+    addEventListener('offline', () => { clearTimeout(timer); status(); });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+    const c = get(KEY);
+    if (c && c.d) { ver = c.v || ''; synced = c.s || 0; render(c.d); }
+    status(); load();
+  })(null, API_URL);
+</script>
+</body>
+</html>
