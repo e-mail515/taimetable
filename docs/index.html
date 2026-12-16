@@ -122,6 +122,12 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
 .sl li{counter-increment:m;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .sl li::before{content:"M" counter(m);min-width:2.2em;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;padding-top:1px}
 .tbd{margin:0;color:var(--muted);font-size:14px}
+.ph{margin:16px 0 2px;border-radius:10px;overflow:hidden;background:var(--grid);min-height:180px;display:flex;align-items:center;justify-content:center}
+.ph span{padding:0 16px;color:var(--muted);font-size:13px;text-align:center}
+.ph img{display:none;width:100%;max-height:50dvh;object-fit:contain}
+.ph.ok{min-height:0;background:none}
+.ph.ok img{display:block}
+.ph.ok span{display:none}
 .card .nav{flex:none;display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line)}
 .card .nav button{flex:1;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .nav button:disabled{opacity:.35;cursor:default}
@@ -152,6 +158,7 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
       <button class="fv" type="button" id="sh-fav" aria-pressed="false">☆</button>
       <button class="x" type="button" data-close aria-label="閉じる">×</button></div>
     <div class="bdy">
+      <div class="ph" id="sh-ph" hidden><img id="sh-img" alt=""><span id="sh-phm"></span></div>
       <h3>MEMBER</h3><dl class="mem" id="sh-mem"></dl>
       <div id="sh-slw"><h3>SETLIST</h3><div id="sh-sl"></div></div>
     </div>
@@ -547,6 +554,63 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       if (e.key === 'Enter') e.target.blur();
     });
 
+    // ---------- 写真（GAS から取ってきて、この端末に保存しておく。番号が同じなら中身も同じ） ----------
+    const PH = 'tt-photos', phMem = new Map();
+    const phUrl = id => API_URL + (API_URL.includes('?') ? '&' : '?') + 'photo=' + encodeURIComponent(id);
+    const phCache = () => typeof caches !== 'undefined' && /^https?:$/.test(location.protocol)
+      ? caches.open(PH).catch(() => null) : Promise.resolve(null);
+    function loadPhoto(id) {
+      if (phMem.has(id)) return phMem.get(id);
+      const p = (async () => {
+        if (!API_URL) throw new Error('no api');
+        const url = phUrl(id), c = await phCache();
+        let r = c && await c.match(url).catch(() => null);
+        let j;
+        if (r) j = await r.json();
+        else {
+          r = await fetch(url);
+          if (!r.ok) throw new Error(r.status);
+          j = await r.clone().json();
+          if (j.d && c) await c.put(url, r).catch(() => {});
+        }
+        if (!j.d) throw new Error('none');
+        return 'data:image/jpeg;base64,' + j.d;
+      })();
+      phMem.set(id, p);
+      p.catch(() => phMem.delete(id));
+      return p;
+    }
+    // 圏外でも見られるように、電波があるうちに写真を全部取っておく（使わなくなった写真は消す）
+    let prefetching = false;
+    async function prefetchPhotos() {
+      if (EMBED || !D || prefetching) return;
+      prefetching = true;
+      const ids = [...new Set(D.bands.map(b => b.photo).filter(Boolean))];
+      const c = await phCache();
+      if (c) {
+        const keep = new Set(ids.map(phUrl));
+        for (const k of await c.keys().catch(() => [])) if (!keep.has(k.url)) await c.delete(k).catch(() => {});
+      }
+      for (const id of ids) {
+        if (!navigator.onLine) break;
+        try { await loadPhoto(id); } catch (e) { /* 次に開いたときにまた取る */ }
+      }
+      prefetching = false;
+    }
+    function showPhoto(b) {
+      const ph = $('sh-ph'), img = $('sh-img'), m = $('sh-phm');
+      ph.hidden = !b.photo;
+      ph.classList.remove('ok');
+      img.removeAttribute('src');
+      if (!b.photo) return;
+      img.alt = b.name + 'の写真';
+      m.textContent = '写真を読み込み中…';
+      const key = openKey;
+      loadPhoto(b.photo)
+        .then(src => { if (openKey === key) { img.src = src; ph.classList.add('ok'); } })
+        .catch(() => { if (openKey === key) m.textContent = '写真を読み込めませんでした（電波の良い場所でもう一度開いてください）'; });
+    }
+
     // ---------- バンドの詳細 ----------
     function fill(i) {
       const x = seq[i], d = days[x.di], b = x.band;
@@ -557,6 +621,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       $('sh-when').textContent = dayName(d) + '  ' + fmt(x.it.s) + ' - ' + fmt(x.it.e);
       $('sh-name').textContent = b.name;
       markSheetFav();
+      showPhoto(b);
       const dl = $('sh-mem');
       dl.replaceChildren();
       b.members.forEach(m => {
@@ -663,6 +728,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
         }
         synced = Date.now(); fails = 0;
         put(KEY, { d: D, v: ver, s: synced });
+        setTimeout(prefetchPhotos, 1500);
       } catch (e) {
         fails++;
       }
