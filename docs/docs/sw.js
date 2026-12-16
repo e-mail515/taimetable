@@ -3,7 +3,8 @@
 // （以前は「キャッシュを先に返す」方式で、サイトを更新しても2回開くまで古いままだった）
 // データ（GAS）は別オリジンなので触らない。データのオフライン表示は index.html 側の localStorage で、
 // 写真は index.html 側の Cache Storage（tt-photos）で行う。
-const CACHE = 'tt-v1';
+// sw.js を書き換えたら番号を1つ上げる（古い版から切り替わったときに、開いているページを1回読み直させるため）
+const CACHE = 'tt-v2';
 const FILES = ['./', 'index.html', 'manifest.json'];
 
 self.addEventListener('install', e => {
@@ -12,10 +13,19 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
+  e.waitUntil((async () => {
     // 古い版のサイト本体だけ消す（バンドの写真 tt-photos は index.html が管理するので残す）
-    .then(keys => Promise.all(keys.filter(k => /^tt-v\d+$/.test(k) && k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    const old = (await caches.keys()).filter(k => /^tt-v\d+$/.test(k) && k !== CACHE);
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    // 古い版から切り替わったときは、古いページを出したままなので1回だけ読み直す（初めて開いた人は読み直さない）
+    if (old.length) {
+      for (const c of await self.clients.matchAll({ type: 'window' })) {
+        // 読み直せなくても、次に開いたときには最新になる
+        if (c.navigate) c.navigate(c.url).catch(() => {});
+      }
+    }
+  })());
 });
 
 self.addEventListener('fetch', e => {

@@ -23,7 +23,7 @@ header{flex:none;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .ttl small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
 h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 #st{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
-#rf,#sb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
+#rf,#sb,#ib{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
 #rf.spin span{display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #warn{margin:6px 0 0;padding:3px 10px;border-radius:8px;font-size:12px;background:#fff3d6;color:#8a5300}
@@ -131,6 +131,14 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
 .card .nav{flex:none;display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line)}
 .card .nav button{flex:1;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .nav button:disabled{opacity:.35;cursor:default}
+.pop{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6)}
+.pop-card{width:100%;max-width:420px;max-height:85dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:pi .2s ease-out}
+@keyframes pi{from{transform:scale(.94);opacity:0}}
+.pop-hd{flex:none;padding:14px 20px 12px;background:#e11d48;color:#fff}
+.pop-hd small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;opacity:.85}
+.pop-hd h2{margin:0;font-size:21px;font-weight:900;line-height:1.25}
+.pop-bd{flex:1;overflow:auto;padding:18px 20px;font-size:17px;font-weight:700;line-height:1.65;white-space:pre-wrap;-webkit-overflow-scrolling:touch}
+.pop-ok{flex:none;margin:0 16px 16px;padding:13px;border:none;border-radius:10px;background:var(--text);color:var(--panel);font-size:16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -138,6 +146,7 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
   <div class="top">
     <div class="ttl"><small>TIME TABLE</small><h1 id="title">タイムテーブル</h1></div>
     <span id="st"></span>
+    <button id="ib" type="button" aria-label="お知らせ" title="お知らせ" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
     <button id="sb" type="button" aria-label="名前で探す" title="名前で探す" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button id="rf" type="button" aria-label="最新の情報に更新" title="更新"><span>↻</span></button>
   </div>
@@ -163,6 +172,13 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
       <div id="sh-slw"><h3>SETLIST</h3><div id="sh-sl"></div></div>
     </div>
     <div class="nav"><button type="button" id="sh-prev"></button><button type="button" id="sh-next"></button></div>
+  </div>
+</div>
+<div class="pop" id="pop" hidden>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-h">
+    <div class="pop-hd"><small>NOTICE</small><h2 id="pop-h">お知らせ</h2></div>
+    <div class="pop-bd" id="pop-bd"></div>
+    <button class="pop-ok" type="button" id="pop-ok">確認しました</button>
   </div>
 </div>
 <script>
@@ -339,6 +355,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       document.title = title + (D && D.title ? ' タイムテーブル' : '');
       $('note').textContent = (D && D.note) || '';
       $('note').hidden = !(D && D.note);
+      checkPopup();
       $('updated').textContent = D && D.updated ? '更新 ' + stamp(D.updated) : '';
 
       // 前後のバンドへの移動・検索・お気に入りは、全日程の順で並べる
@@ -673,6 +690,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
     $('sh-next').addEventListener('click', () => { if (seq[cur + 1]) fill(cur + 1); });
     addEventListener('popstate', () => closeSheet(true));
     document.addEventListener('keydown', e => {
+      if (!$('pop').hidden) {
+        if (e.key === 'Escape') closePopup();
+        if (e.key === 'Tab') { e.preventDefault(); $('pop-ok').focus(); }
+        return;
+      }
       if (sheet.hidden) {
         if (e.target.closest && e.target.closest('input,textarea')) return;
         if (e.key === 'ArrowLeft') step(-1);
@@ -683,6 +705,36 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       if (e.key === 'ArrowLeft' && seq[cur - 1]) fill(cur - 1);
       if (e.key === 'ArrowRight' && seq[cur + 1]) fill(cur + 1);
     });
+
+    // ---------- 最初に出すお知らせ（初めて開いたとき・文章が変わったときに1回だけ大きく出す） ----------
+    // 「確認しました」を押した文章をこの端末に覚えておく。🔔 でいつでも見直せる
+    const POP = 'tt-popup';
+    let popText = '', popFocus = null;
+    function openPopup() {
+      if (!popText) return;
+      if ($('pop').hidden) popFocus = document.activeElement;
+      $('pop-bd').textContent = popText;
+      $('pop').hidden = false;
+      $('pop-bd').scrollTop = 0;
+      $('pop-ok').focus({ preventScroll: true });
+    }
+    function closePopup() {
+      if ($('pop').hidden) return;
+      $('pop').hidden = true;
+      try { localStorage.setItem(POP, popText); } catch (e) { /* 保存できなくても動かす（次に開いたときにまた出る） */ }
+      if (popFocus && popFocus.focus && popFocus.isConnected) popFocus.focus({ preventScroll: true });
+    }
+    function checkPopup() {
+      popText = D && typeof D.popup === 'string' ? D.popup.trim() : '';
+      $('ib').hidden = !popText;
+      if (!popText) { $('pop').hidden = true; return; }
+      if (!$('pop').hidden) { $('pop-bd').textContent = popText; return; }
+      let seen = null;
+      try { seen = localStorage.getItem(POP); } catch (e) { /* 読めなければ出す */ }
+      if (seen !== popText) openPopup();
+    }
+    $('pop-ok').addEventListener('click', closePopup);
+    $('ib').addEventListener('click', openPopup);
 
     // ---------- データの取得（公開サイト） ----------
     if (EMBED) {
