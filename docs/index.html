@@ -23,7 +23,7 @@ header{flex:none;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .ttl small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
 h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 #st{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
-#rf,#sb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
+#rf,#sb,#ib{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
 #rf.spin span{display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #warn{margin:6px 0 0;padding:3px 10px;border-radius:8px;font-size:12px;background:#fff3d6;color:#8a5300}
@@ -131,6 +131,41 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
 .card .nav{flex:none;display:flex;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line)}
 .card .nav button{flex:1;min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .nav button:disabled{opacity:.35;cursor:default}
+.pop{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,rgba(90,0,50,.82),rgba(0,0,0,.92))}
+.pop-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.pop-rays{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,212,0,.5) 0 9deg,transparent 9deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 32%);mask:radial-gradient(circle,#000 8%,transparent 32%)}
+.pop.go .pop-rays{opacity:1;transition:opacity .4s;animation:rays 10s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.pop-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.pop.go .pop-flash{animation:flash .45s ease-out}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.pop-push{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;color:#fff}
+.pop-push p{margin:0;font-size:15px;font-weight:900;letter-spacing:.08em;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pop-pb{width:184px;height:184px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:6px solid #fff;border-radius:50%;cursor:pointer;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#ff9ab8,#e11d48 55%,#6d0022);
+  box-shadow:0 0 0 7px #ffd400,0 0 46px 14px rgba(255,212,0,.65),inset 0 -12px 22px rgba(0,0,0,.35);
+  animation:pb 1s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.pop-pb b{font-size:44px;font-weight:900;line-height:1;letter-spacing:.03em;text-shadow:0 4px 0 #6d0022}
+.pop-pb small{font-size:12px;font-weight:800}
+.pop-pb:active{animation:none;transform:scale(.9)}
+@keyframes pb{50%{transform:scale(1.07);box-shadow:0 0 0 7px #fff,0 0 70px 24px rgba(255,212,0,.9),inset 0 -12px 22px rgba(0,0,0,.35)}}
+.pop-quiet{border:none;background:none;color:rgba(255,255,255,.75);font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+.pop-card{position:relative;z-index:2;width:100%;max-width:420px;max-height:85dvh;display:flex;flex-direction:column;overflow:hidden;border:5px solid transparent;border-radius:16px;
+  background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,#ff1f5a,#ffb800,#3ddc6e,#1fb6ff,#9b3dff,#ff1f5a) 0 0/300% 100% border-box;
+  box-shadow:0 0 50px rgba(255,212,0,.55),0 14px 44px rgba(0,0,0,.5);animation:pin .6s cubic-bezier(.2,1.5,.4,1),rb 2.5s linear infinite}
+@keyframes pin{from{transform:scale(.15) rotate(-10deg);opacity:0}}
+@keyframes rb{to{background-position:0 0,300% 0}}
+.pop-hd{flex:none;padding:14px 20px 12px;background:linear-gradient(135deg,#e11d48,#ff6a00);color:#fff}
+.pop-hd small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;opacity:.9}
+.pop-hd h2{margin:0;font-size:27px;font-weight:900;line-height:1.25;color:#fff;
+  background:linear-gradient(100deg,#fff 40%,#ffe45c 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 2.2s linear infinite}
+@keyframes sh{from{background-position:100% 0}to{background-position:-150% 0}}
+.pop-bd{flex:1;overflow:auto;padding:18px 20px;font-size:17px;font-weight:700;line-height:1.65;white-space:pre-wrap;-webkit-overflow-scrolling:touch}
+.pop-ok{flex:none;margin:0 16px 16px;padding:13px;border:none;border-radius:10px;background:var(--text);color:var(--panel);font-size:16px;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pop-pb,.pop.go .pop-rays,.pop.go .pop-flash,.pop-card,.pop-hd h2{animation:none}}
 </style>
 </head>
 <body>
@@ -138,6 +173,7 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
   <div class="top">
     <div class="ttl"><small>TIME TABLE</small><h1 id="title">タイムテーブル</h1></div>
     <span id="st"></span>
+    <button id="ib" type="button" aria-label="お知らせ" title="お知らせ" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
     <button id="sb" type="button" aria-label="名前で探す" title="名前で探す" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button id="rf" type="button" aria-label="最新の情報に更新" title="更新"><span>↻</span></button>
   </div>
@@ -164,6 +200,21 @@ footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:6px
     </div>
     <div class="nav"><button type="button" id="sh-prev"></button><button type="button" id="sh-next"></button></div>
   </div>
+</div>
+<div class="pop" id="pop" hidden>
+  <div class="pop-rays" aria-hidden="true"></div>
+  <div class="pop-push" id="pop-push" role="dialog" aria-modal="true" aria-label="お知らせがあります">
+    <p>お知らせがあります</p>
+    <button class="pop-pb" type="button" id="pop-pb"><b>PUSH!</b><small>タップで開く（音が出ます）</small></button>
+    <button class="pop-quiet" type="button" id="pop-quiet">音なしで見る</button>
+  </div>
+  <div class="pop-card" id="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-h">
+    <div class="pop-hd"><small>NOTICE</small><h2 id="pop-h">お知らせ</h2></div>
+    <div class="pop-bd" id="pop-bd"></div>
+    <button class="pop-ok" type="button" id="pop-ok">確認しました</button>
+  </div>
+  <canvas class="pop-fx" id="pop-fx" aria-hidden="true"></canvas>
+  <div class="pop-flash" aria-hidden="true"></div>
 </div>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NGpyM86lxn1ygiKcSE7-MRQy3WMngbI72Rz-2pGWW2iQth/exec"; // GAS ウェブアプリのURL（…/exec）を貼る
@@ -339,6 +390,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       document.title = title + (D && D.title ? ' タイムテーブル' : '');
       $('note').textContent = (D && D.note) || '';
       $('note').hidden = !(D && D.note);
+      checkPopup();
       $('updated').textContent = D && D.updated ? '更新 ' + stamp(D.updated) : '';
 
       // 前後のバンドへの移動・検索・お気に入りは、全日程の順で並べる
@@ -673,6 +725,17 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
     $('sh-next').addEventListener('click', () => { if (seq[cur + 1]) fill(cur + 1); });
     addEventListener('popstate', () => closeSheet(true));
     document.addEventListener('keydown', e => {
+      if (!$('pop').hidden) {
+        if (e.key === 'Escape') { if ($('pop-card').hidden) reveal(false); else closePopup(); }
+        if (e.key === 'Tab') {
+          // お知らせの中だけでフォーカスを回す
+          e.preventDefault();
+          const bs = [...$('pop').querySelectorAll('button')].filter(b => b.offsetParent);
+          const i = bs.indexOf(document.activeElement);
+          if (bs.length) bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+        }
+        return;
+      }
       if (sheet.hidden) {
         if (e.target.closest && e.target.closest('input,textarea')) return;
         if (e.key === 'ArrowLeft') step(-1);
@@ -683,6 +746,131 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyfblhJ9hrVtyWwHjlM47NG
       if (e.key === 'ArrowLeft' && seq[cur - 1]) fill(cur - 1);
       if (e.key === 'ArrowRight' && seq[cur + 1]) fill(cur + 1);
     });
+
+    // ---------- 最初に出すお知らせ（初めて開いたとき・文章が変わったときに1回だけ大きく出す） ----------
+    // まず光る「PUSH!」を出し、押したら音（その場で合成）・光・紙吹雪と一緒にお知らせを出す。
+    // スマホは一度タップしないと音を出せないので、ボタンを押してもらう形にしている。
+    // 「確認しました」を押した文章をこの端末に覚えておく。🔔 でいつでも見直せる（そのときは音なし）
+    const POP = 'tt-popup';
+    let popText = '', popFocus = null, popFx = 0, actx = null;
+    const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function openPopup(direct) {
+      if (!popText) return;
+      if ($('pop').hidden) popFocus = document.activeElement;
+      $('pop-bd').textContent = popText;
+      $('pop').hidden = false;
+      if (direct) { reveal(false); return; }
+      $('pop').classList.remove('go');
+      $('pop-card').hidden = true;
+      $('pop-push').hidden = false;
+      $('pop-pb').focus({ preventScroll: true });
+    }
+    function reveal(sound) {
+      const p = $('pop');
+      $('pop-push').hidden = true;
+      $('pop-card').hidden = false;
+      p.classList.remove('go');
+      void p.offsetWidth; // 演出を最初からやり直す
+      p.classList.add('go');
+      $('pop-bd').scrollTop = 0;
+      $('pop-ok').focus({ preventScroll: true });
+      if (sound) fanfare();
+      confetti();
+    }
+    function closePopup() {
+      if ($('pop').hidden) return;
+      $('pop').hidden = true;
+      $('pop').classList.remove('go');
+      stopConfetti();
+      try { localStorage.setItem(POP, popText); } catch (e) { /* 保存できなくても動かす（次に開いたときにまた出る） */ }
+      if (popFocus && popFocus.focus && popFocus.isConnected) popFocus.focus({ preventScroll: true });
+    }
+    function checkPopup() {
+      popText = D && typeof D.popup === 'string' ? D.popup.trim() : '';
+      $('ib').hidden = !popText;
+      if (!popText) { $('pop').hidden = true; stopConfetti(); return; }
+      if (!$('pop').hidden) { $('pop-bd').textContent = popText; return; }
+      let seen = null;
+      try { seen = localStorage.getItem(POP); } catch (e) { /* 読めなければ出す */ }
+      if (seen !== popText) openPopup(false);
+    }
+
+    // 音（Web Audio でその場で作る。録音した音は使わない）: 一気に駆け上がる音 → 和音のファンファーレ → キラキラ
+    function fanfare() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        actx = actx || new AC();
+        if (actx.state === 'suspended') actx.resume();
+        const t0 = actx.currentTime + 0.03, out = actx.createGain();
+        out.gain.value = 0.22;
+        out.connect(actx.destination);
+        const tone = (type, f0, f1, t, d, v) => {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f0, t);
+          if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + d);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(g); g.connect(out);
+          o.start(t); o.stop(t + d + 0.05);
+        };
+        tone('sawtooth', 220, 2600, t0, 0.38, 0.45);
+        tone('square', 440, 5200, t0 + 0.04, 0.34, 0.12);
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('square', f, 0, t0 + 0.42 + i * 0.075, 0.22, 0.28));
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(f => tone('triangle', f, 0, t0 + 0.75, 1.5, 0.32));
+        [261.63, 392].forEach(f => tone('sawtooth', f, 0, t0 + 0.75, 1.2, 0.12));
+        for (let i = 0; i < 12; i++) tone('sine', 2200 + Math.random() * 2400, 0, t0 + 0.8 + i * 0.07, 0.16, 0.1);
+      } catch (e) { /* 音が出せなくても演出は続ける */ }
+    }
+
+    // 紙吹雪（真ん中から弾けて落ちる）
+    function stopConfetti() {
+      cancelAnimationFrame(popFx);
+      const cv = $('pop-fx'), c = cv.getContext && cv.getContext('2d');
+      if (c) c.clearRect(0, 0, cv.width, cv.height);
+    }
+    function confetti() {
+      stopConfetti();
+      if (calm()) return;
+      const cv = $('pop-fx'), c = cv.getContext && cv.getContext('2d');
+      if (!c) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const COLORS = ['#ffd400', '#ff3d7f', '#3dd6ff', '#7dff5a', '#ffffff', '#ff8a00', '#b46bff'];
+      const ps = Array.from({ length: 150 }, (_, i) => {
+        const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 10;
+        return { x: W / 2, y: H * 0.42, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, w: 5 + Math.random() * 6, h: 9 + Math.random() * 8,
+          r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: COLORS[i % COLORS.length] };
+      });
+      const LIFE = 3800, start = performance.now();
+      let last = start;
+      const frame = now => {
+        const t = now - start, k = Math.min(3, (now - last) / 16.7);
+        last = now;
+        c.clearRect(0, 0, W, H);
+        c.globalAlpha = Math.max(0, 1 - t / LIFE);
+        ps.forEach(p => {
+          p.vy += 0.2 * k; p.vx *= Math.pow(0.985, k); p.vy *= Math.pow(0.985, k);
+          p.x += p.vx * k; p.y += p.vy * k; p.r += p.vr * k;
+          c.save();
+          c.translate(p.x, p.y); c.rotate(p.r);
+          c.fillStyle = p.c;
+          c.fillRect(-p.w / 2, -p.h / 2, p.w, Math.max(1, p.h * Math.abs(Math.cos(p.r * 1.7))));
+          c.restore();
+        });
+        c.globalAlpha = 1;
+        if (t < LIFE) popFx = requestAnimationFrame(frame); else c.clearRect(0, 0, W, H);
+      };
+      popFx = requestAnimationFrame(frame);
+    }
+
+    $('pop-pb').addEventListener('click', () => reveal(true));
+    $('pop-quiet').addEventListener('click', () => reveal(false));
+    $('pop-ok').addEventListener('click', closePopup);
+    $('ib').addEventListener('click', () => openPopup(true));
 
     // ---------- データの取得（公開サイト） ----------
     if (EMBED) {
